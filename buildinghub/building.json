@@ -1,0 +1,123 @@
+{
+  "id": "linear",
+  "name": "Linear",
+  "version": "0.1.0",
+  "category": "Planning",
+  "description": "Let agents triage issues, inspect project state, and prepare Linear updates through an MCP or helper command.",
+  "status": "community",
+  "trust": "mcp",
+  "icon": "notebook",
+  "docsUrl": "https://developers.linear.app/docs",
+  "repo": {
+    "url": "https://github.com/Clamepending/linear-building",
+    "owner": "Clamepending",
+    "name": "linear-building",
+    "branch": "main",
+    "manifestPath": "buildinghub/building.json",
+    "readmePath": "README.md",
+    "assetsPath": "assets"
+  },
+  "media": {
+    "thumbnail": {
+      "path": "assets/thumbnail.svg",
+      "url": "https://raw.githubusercontent.com/Clamepending/linear-building/main/assets/thumbnail.svg",
+      "alt": "Linear Building thumbnail"
+    }
+  },
+  "visual": {
+    "shape": "plugin"
+  },
+  "footprint": {
+    "width": 2,
+    "height": 2,
+    "shape": "plugin",
+    "snap": "grid",
+    "entrances": [
+      {
+        "side": "south",
+        "offset": 1
+      }
+    ]
+  },
+  "access": {
+    "label": "Linear connector",
+    "detail": "Requires a Linear MCP, OAuth connector, or API token configured where the agent runs. BuildingHub only records the setup path."
+  },
+  "tools": [
+    {
+      "type": "mcp-tool",
+      "name": "linear",
+      "detail": "Preferred MCP path for issue and project access.",
+      "required": true
+    },
+    {
+      "type": "env",
+      "name": "LINEAR_API_KEY",
+      "detail": "Fallback API key for local helper commands.",
+      "required": false
+    }
+  ],
+  "endpoints": [
+    {
+      "type": "docs",
+      "name": "Linear API docs",
+      "url": "https://developers.linear.app/docs",
+      "auth": "none",
+      "detail": "Official Linear developer documentation.",
+      "required": false
+    },
+    {
+      "type": "mcp",
+      "name": "Linear MCP",
+      "auth": "mcp",
+      "detail": "MCP surface configured outside BuildingHub for issue and project access.",
+      "required": true
+    }
+  ],
+  "capabilities": [
+    {
+      "type": "mcp",
+      "name": "linear",
+      "detail": "Preferred path for issue and project access.",
+      "required": true
+    },
+    {
+      "type": "env",
+      "name": "LINEAR_API_KEY",
+      "detail": "Fallback for local helper commands.",
+      "required": false
+    }
+  ],
+  "onboarding": {
+    "variables": [
+      {
+        "label": "Linear access",
+        "value": "MCP connector or LINEAR_API_KEY",
+        "required": true,
+        "secret": true
+      },
+      {
+        "label": "Workspace scope",
+        "value": "teams/projects agents may edit",
+        "required": true
+      }
+    ],
+    "steps": [
+      {
+        "title": "Connect Linear",
+        "detail": "Authorize the MCP or provide an API key to the agent environment."
+      },
+      {
+        "title": "Set team boundaries",
+        "detail": "Document which Linear teams, projects, and update actions are allowed."
+      },
+      {
+        "title": "Install the building",
+        "detail": "Add Linear to Agent Town once access has been reviewed.",
+        "completeWhen": {
+          "type": "installed"
+        }
+      }
+    ]
+  }
+}
